@@ -434,7 +434,7 @@
 
 <script>
 // ---------- sample recipes, stored as raw YAML text (as if each were its own file) ----------
-const FILES = ["PeaPasta.yaml"];
+const FILES = ["PeaPasta.yaml", "PepperNuts.yaml"];
 const CATEGORY_ORDER = ["Morning", "Midday", "Evening", "Sweet"];
 const CATEGORY_COLOR = {
   Morning: "var(--mustard)",
@@ -646,9 +646,7 @@ async function init() {
 
   list = await fetch(`all.html`);
   listText = await list.text();
-  console.error(listText);
-  listText = listText.replace(`<p>`,``);
-  console.error(listText);
+  listText = listText.replaceAll(/<\/?p>/g,'');
   lines = listText.split(`\n`);
 
   for(const file of lines) {
