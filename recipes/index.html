@@ -434,7 +434,6 @@
 
 <script>
 // ---------- sample recipes, stored as raw YAML text (as if each were its own file) ----------
-const FILES = ["PeaPasta.yaml", "PepperNuts.yaml"];
 const CATEGORY_ORDER = ["Morning", "Midday", "Evening", "Sweet"];
 const CATEGORY_COLOR = {
   Morning: "var(--mustard)",
@@ -634,16 +633,6 @@ function escapeHtml(str) {
 // ---------- init ----------
 async function init() {
 
-  for (const file of FILES) {
-    try {
-      res = await fetch(file);
-      yamlText = await res.text();
-      //loadFromYaml(yamlText, `sample recipe`);
-    } catch (e) {
-      console.error(e);
-    }
-  }
-
   list = await fetch(`all.html`);
   listText = await list.text();
   listText = listText.replaceAll(/<\/?p>/g,'');
@@ -659,13 +648,6 @@ async function init() {
     }
   }
 
-  //FILES.forEach((text, i) => {
-   //     res = await fetch(text);
-  //});
-  //response = await fetch('PeaPasta.yaml');
-  //yamlText = await response.text();
-
-  //loadFromYaml(yamlText, `file recipe`);
 
   if (recipes.length) activeId = recipes[0].id;
   renderIndex();
