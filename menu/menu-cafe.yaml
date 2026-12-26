@@ -1,7 +1,7 @@
 restaurant:
-  name: "☕ Mama's Café!"
+  name: "☕ Mama's Place!"
   slogan: "Warm your belly and your heart"
-  hours: "Open Daily"
+  hours: "Weekends-Weekdays-Whenever"
   location: "📞 (555) 867-5309 | 📍 Mama's House"
 menu:
   - category: "Coffee"
